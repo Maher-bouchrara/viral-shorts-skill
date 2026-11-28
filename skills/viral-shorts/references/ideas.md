@@ -13,6 +13,20 @@ PRODUCT (≥70%)   the product fixes it, shown as it works   red badge → Redac
 ENDING           one short line people remember           "Share ideas. Not secrets."
 ```
 
+## Story styles (asked at kickoff)
+
+| Style | Shape | Example |
+|---|---|---|
+| **Famous hook** | famous brand/moment → twist → bridge → product | "Facebook knows who you know… you told it." |
+| **Storytelling** | fictional character → problem builds → turn → product saves the day → ending | "Meet Sara. Monday, 9:02. She pastes the client contract into ChatGPT…" |
+| **Use case** | real situation → step-by-step with the product's real screens → result | "Drafting a client email with AI, safely, in 3 steps." |
+
+All three keep the rules: hook at frame 0, product after 70 % (for use case, show the
+problem first), facts sourced, fictional people only.
+
+When the user brings **their own idea**, keep their core, then add what's missing: a frame-0
+hook, the twist, the bridge, the product beat and the ending line. Show it as one idea.
+
 ## Hook types (rotate them)
 
 | Type | Pattern | Example |

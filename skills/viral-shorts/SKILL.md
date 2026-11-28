@@ -38,6 +38,26 @@ Work **one step at a time**: say the step, do it, show it, wait for OK. Never sk
 
 ## Steps
 
+### 0. Kickoff questions (start of every new short)
+
+Ask these together in one message (clickable options when the host supports it), before
+anything else:
+
+1. **Which product, for which company?** The company's logo goes on the thumbnail and in the
+   outro ("by <company>"). If the company has no logo in the profile yet, ask for it (file,
+   website or repo) and add it as `maker.logo`.
+2. **Avatar or not?** None · 3D robot (free) · human avatar in a circle (HeyGen clone or a
+   clip the user provides; see `references/avatar.md`).
+3. **Your idea or mine?** "Give me ideas" → step 2 pitches 3. "I have an idea" → take the
+   user's idea as the starting point, tailor it (hook, twist, bridge, product beat, ending)
+   and show it back as one idea to approve.
+4. **Story style?**
+   - **Famous hook**: open with a famous brand or moment (e.g. "Facebook…"), then bridge to the product.
+   - **Storytelling**: a short story with a character (fictional), a problem and a turn.
+   - **Use case**: a real situation where the product helps, shown step by step.
+
+Save the answers in `shorts/<slug>/brief.json` and follow them in every later step.
+
 ### 1. Add a product (once per product) → `references/product-profile.md`
 
 The user points at what they have: GitHub repo, local folder, website, README, pictures. Study them,
@@ -47,8 +67,10 @@ missing. **Stop: the user approves the profile** → `status: "approved"`.
 
 ### 2. Ideas → `references/ideas.md`
 
-Read the profile and the last 5 history entries (`scripts/history.mjs recent`). Pitch exactly
-**3 ideas** as a table: hook, fact + source + year, bridge angle, theme, avatar, ending line.
+Read the brief, the profile and the last 5 history entries (`scripts/history.mjs recent`).
+If the user brought their own idea, shape it into one idea and skip to their approval.
+Otherwise pitch exactly **3 ideas** in the chosen story style, as a table: hook, fact +
+source + year, bridge angle, theme, avatar, ending line.
 Verify every fact with a web search. Save `shorts/<slug>/ideas.json`, run
 `scripts/idea-check.mjs`. **Stop: the user picks one.**
 

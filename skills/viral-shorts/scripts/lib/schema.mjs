@@ -2,7 +2,7 @@
 // Each validator returns a list of problems; an empty list means valid.
 
 export const ENUMS = {
-  hookType: ["brand-fact", "pop-culture", "what-if", "stat-shock", "myth-bust"],
+  hookType: ["brand-fact", "pop-culture", "what-if", "stat-shock", "myth-bust", "story", "use-case"],
   theme: ["dark-cinematic", "light-ui", "editorial-paper", "3d-scene", "avatar"],
   avatar: ["none", "3d", "mascot"],
   engine: ["hyperframes", "onetake"],
