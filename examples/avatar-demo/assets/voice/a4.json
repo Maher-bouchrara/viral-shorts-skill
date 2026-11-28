@@ -1,0 +1,32 @@
+[
+  {
+    "id": "w0",
+    "text": "Relax,",
+    "start": 0,
+    "end": 0.48
+  },
+  {
+    "id": "w1",
+    "text": "Vommy",
+    "start": 0.48,
+    "end": 0.96
+  },
+  {
+    "id": "w2",
+    "text": "Gard",
+    "start": 1.04,
+    "end": 1.2
+  },
+  {
+    "id": "w3",
+    "text": "caught",
+    "start": 1.28,
+    "end": 1.52
+  },
+  {
+    "id": "w4",
+    "text": "it.",
+    "start": 1.52,
+    "end": 1.68
+  }
+]

@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #060b16; font-family: Inter, sans-serif; }
+    #o-city { position: absolute; inset: 0; opacity: 0.55;
+      background-image:
+        repeating-linear-gradient(90deg, transparent 0 34px, rgba(250, 204, 21, 0.10) 34px 52px, transparent 52px 96px),
+        repeating-linear-gradient(0deg, transparent 0 40px, rgba(6, 11, 22, 0.95) 40px 70px); }
+    #o-glow { position: absolute; inset: 0; background: radial-gradient(700px 600px at 50% 62%, rgba(45, 212, 191, 0.22), transparent 70%); }
+    #o-cam { position: absolute; inset: 0; transform-origin: 540px 830px; }
+    #o-screen { position: absolute; left: 190px; top: 600px; width: 700px; height: 440px; border-radius: 28px; background: #0f172a; border: 18px solid #1e293b; box-shadow: 0 0 120px rgba(45, 212, 191, 0.35); overflow: hidden; }
+    #o-screen-ui { position: absolute; inset: 0; background: linear-gradient(180deg, #f4f4f5, #e4e4e7); }
+    #o-bar { position: absolute; left: 40px; right: 40px; bottom: 40px; height: 70px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 3px #d4d4d8; }
+    #o-caret { position: absolute; left: 70px; bottom: 60px; width: 5px; height: 32px; background: #111; }
+    #o-bubble { position: absolute; left: 40px; top: 40px; width: 340px; height: 70px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 3px #d4d4d8; }
+    #o-base { position: absolute; left: 120px; top: 1040px; width: 840px; height: 34px; border-radius: 0 0 40px 40px; background: #334155; }
+    .o-word { position: absolute; left: 100px; right: 160px; text-align: center; font-family: "Archivo Black", sans-serif; letter-spacing: -0.03em; line-height: 0.95; }
+    #o-w1 { top: 250px; font-size: 120px; color: #fff; }
+    #o-w2 { top: 370px; font-size: 160px; color: #facc15; }
+  </style>
+  <div id="root" data-composition-id="office" data-width="1080" data-height="1920">
+    <div id="o-city" data-layout-ignore class="clip" data-start="0" data-duration="2.75"></div>
+    <div id="o-glow" data-layout-ignore class="clip" data-start="0" data-duration="2.75"></div>
+    <div id="o-cam" class="clip" data-start="0" data-duration="2.75" data-layout-allow-overlap>
+      <div id="o-screen"><div id="o-screen-ui"><div id="o-bubble"></div><div id="o-bar"></div><div id="o-caret"></div></div></div>
+      <div id="o-base"></div>
+    </div>
+    <div id="o-w1" data-layout-allow-overlap class="o-word clip" data-start="0.39" data-duration="1.4">YOUR</div>
+    <div id="o-w2" data-layout-allow-overlap class="o-word clip" data-start="0.55" data-duration="1.24">COMPANY?</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#o-city", { y: 0 }, { y: -60, duration: 2.75, ease: "none" }, 0);
+    tl.fromTo("#o-cam", { scale: 0.92, y: 80 }, { scale: 1.0, y: 0, duration: 1.2, ease: "power2.out" }, 0);
+    // push into the laptop screen, then the cut lands inside it
+    tl.to("#o-cam", { scale: 2.6, y: -120, duration: 0.9, ease: "power3.in" }, 1.85);
+    tl.fromTo("#o-caret", { opacity: 1 }, { opacity: 0, duration: 0.01, yoyo: true, repeat: 5, repeatDelay: 0.25 }, 0.2);
+    tl.fromTo("#o-w1", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 0.39);
+    tl.fromTo("#o-w2", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, 0.55);
+    tl.to("#o-w2", { x: 12, duration: 0.03, yoyo: true, repeat: 5, ease: "none" }, 0.73);
+    tl.to(["#o-w1", "#o-w2"], { opacity: 0, y: -120, duration: 0.2, ease: "power3.in" }, 1.6);
+    window.__timelines["office"] = tl;
+  </script>
+</template>

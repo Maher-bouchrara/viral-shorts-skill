@@ -1,0 +1,68 @@
+[
+  {
+    "id": "w0",
+    "text": "Except",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "your",
+    "start": 0.32,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "team",
+    "start": 0.48,
+    "end": 0.72
+  },
+  {
+    "id": "w3",
+    "text": "isn't",
+    "start": 0.72,
+    "end": 0.96
+  },
+  {
+    "id": "w4",
+    "text": "sharing",
+    "start": 0.96,
+    "end": 1.28
+  },
+  {
+    "id": "w5",
+    "text": "passwords,",
+    "start": 1.28,
+    "end": 2
+  },
+  {
+    "id": "w6",
+    "text": "they're",
+    "start": 2,
+    "end": 2.24
+  },
+  {
+    "id": "w7",
+    "text": "sharing",
+    "start": 2.32,
+    "end": 2.64
+  },
+  {
+    "id": "w8",
+    "text": "secrets",
+    "start": 2.64,
+    "end": 3.12
+  },
+  {
+    "id": "w9",
+    "text": "with",
+    "start": 3.2,
+    "end": 3.44
+  },
+  {
+    "id": "w10",
+    "text": "AI.",
+    "start": 3.44,
+    "end": 4
+  }
+]

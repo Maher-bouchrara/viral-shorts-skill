@@ -1,0 +1,50 @@
+[
+  {
+    "id": "w0",
+    "text": "Not",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "the",
+    "start": 0.24,
+    "end": 0.32
+  },
+  {
+    "id": "w2",
+    "text": "client's",
+    "start": 0.32,
+    "end": 0.72
+  },
+  {
+    "id": "w3",
+    "text": "email,",
+    "start": 0.72,
+    "end": 1.28
+  },
+  {
+    "id": "w4",
+    "text": "not",
+    "start": 1.28,
+    "end": 1.44
+  },
+  {
+    "id": "w5",
+    "text": "the",
+    "start": 1.44,
+    "end": 1.6
+  },
+  {
+    "id": "w6",
+    "text": "API",
+    "start": 1.6,
+    "end": 2.16
+  },
+  {
+    "id": "w7",
+    "text": "key.",
+    "start": 2.16,
+    "end": 2.56
+  }
+]

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Root of one short. new-short.mjs fills {{TITLE}}; the build step adds scene hosts and audio. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #cam { position: absolute; inset: 0; transform-origin: 540px 860px; }
+    </style>
+  </head>
+  <body>
+    <!-- {{TITLE}} -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <div id="cam" data-layout-allow-overflow>
+        <!-- SCENES: one host per scene, back to back, e.g.
+        <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        -->
+      </div>
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/captions.html" data-start="0" data-duration="30" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <!-- VOICE (track 3), MUSIC (track 4, volume 0.12), SFX (tracks 5-8): every <audio> needs an id -->
+      <audio id="music" class="clip" data-start="0" data-duration="30" data-track-index="4" data-volume="0.12" src="assets/music/bed40.mp3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // camera punch-ins on the big beats: [time, scale]
+      const PUNCH = [];
+      tl.fromTo("#cam", { scale: 1 }, { scale: 1, duration: 0.01 }, 0);
+      PUNCH.forEach(([t, s]) => {
+        tl.to("#cam", { scale: s, duration: 0.07, ease: "power2.out" }, t);
+        tl.to("#cam", { scale: 1, duration: 0.4, ease: "power3.out" }, t + 0.07);
+      });
+      tl.to({}, { duration: 30 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

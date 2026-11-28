@@ -1,0 +1,50 @@
+[
+  {
+    "id": "w0",
+    "text": "Did",
+    "start": 0,
+    "end": 0.16
+  },
+  {
+    "id": "w1",
+    "text": "you",
+    "start": 0.16,
+    "end": 0.32
+  },
+  {
+    "id": "w2",
+    "text": "paste",
+    "start": 0.32,
+    "end": 0.64
+  },
+  {
+    "id": "w3",
+    "text": "anything",
+    "start": 0.64,
+    "end": 0.96
+  },
+  {
+    "id": "w4",
+    "text": "into",
+    "start": 0.96,
+    "end": 1.2
+  },
+  {
+    "id": "w5",
+    "text": "chat",
+    "start": 1.2,
+    "end": 1.52
+  },
+  {
+    "id": "w6",
+    "text": "GPT",
+    "start": 1.6,
+    "end": 2.16
+  },
+  {
+    "id": "w7",
+    "text": "today?",
+    "start": 2.16,
+    "end": 2.56
+  }
+]

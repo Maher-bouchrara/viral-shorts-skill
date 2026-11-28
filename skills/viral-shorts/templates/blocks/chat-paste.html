@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f4f4f5; font-family: Inter, sans-serif; color: #111; }
+    #c-grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(17, 17, 17, 0.09) 2px, transparent 2px); background-size: 44px 44px; }
+    .c-ico { display: inline-block; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+    #c-card { position: absolute; left: 100px; width: 760px; top: 430px; height: 760px; background: #fff; border-radius: 40px; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.14), 0 0 0 3px #111; overflow: hidden; }
+    #c-head { height: 100px; display: flex; align-items: center; gap: 18px; padding: 0 40px; border-bottom: 3px solid #eee; font-size: 36px; font-weight: 800; }
+    #c-spark { width: 46px; height: 46px; color: #7c3aed; --m: url(assets/icons/sparkle-fill.svg); }
+    #c-hi { position: absolute; left: 40px; top: 140px; padding: 22px 30px; border-radius: 28px 28px 28px 8px; background: #f4f4f5; font-size: 34px; font-weight: 600; }
+    #c-sent { position: absolute; right: 40px; top: 260px; width: 560px; padding: 24px 30px; border-radius: 28px 28px 8px 28px; background: #111; color: #fff; font-size: 30px; font-weight: 600; line-height: 1.35; }
+    #c-input { position: absolute; left: 30px; right: 30px; bottom: 30px; height: 300px; border-radius: 28px; border: 3px solid #111; padding: 26px 30px; font-size: 32px; font-weight: 600; line-height: 1.45; }
+    #c-paste { opacity: 0; }
+    .c-hot { padding: 0 6px; border-radius: 8px; background: transparent; }
+    #c-send { position: absolute; right: 26px; bottom: 26px; width: 84px; height: 84px; border-radius: 50%; background: #111; display: flex; align-items: center; justify-content: center; }
+    #c-plane { width: 44px; height: 44px; color: #fff; --m: url(assets/icons/paper-plane-tilt-fill.svg); }
+    #c-cursor { position: absolute; left: 0; top: 0; width: 96px; height: 96px; }
+    .c-top { position: absolute; left: 100px; right: 160px; text-align: center; font-family: "Archivo Black", sans-serif; letter-spacing: -0.03em; line-height: 0.95; }
+    #c-t1 { top: 250px; font-size: 92px; }
+    #c-strike { position: absolute; left: 0; top: 50%; height: 12px; width: 100%; background: #d81f26; transform-origin: 0 50%; }
+    #c-t2 { top: 200px; font-size: 180px; color: #d81f26; }
+    #c-tag { position: absolute; left: 560px; top: 392px; padding: 8px 22px; border-radius: 16px; background: #facc15; font-family: "Archivo Black", sans-serif; font-size: 54px; transform: rotate(-6deg); }
+  </style>
+  <div id="root" data-composition-id="chat" data-width="1080" data-height="1920">
+    <div id="c-grid" data-layout-ignore class="clip" data-start="0" data-duration="5.4"></div>
+    <div id="c-card" class="clip" data-start="0" data-duration="5.4" data-layout-allow-overlap>
+      <div id="c-head"><span id="c-spark" class="c-ico"></span>AI Assistant</div>
+      <div id="c-hi">Hi! How can I help today?</div>
+      <div id="c-sent">Draft a reply to john.miller@northbank.com using our key sk-live-4f9a2c71e9</div>
+      <div id="c-input">
+        <div id="c-typed">Draft a reply to</div>
+        <div id="c-paste"><span class="c-hot">john.miller@northbank.com</span><br />using our key<br /><span class="c-hot">sk-live-4f9a2c71e9</span></div>
+        <div id="c-send"><span id="c-plane" class="c-ico"></span></div>
+      </div>
+    </div>
+    <img id="c-cursor" class="clip" data-start="3.5" data-duration="1.9" src="assets/icons/cursor-fill.svg" alt="" />
+    <div id="c-t1" data-layout-allow-overlap class="c-top clip" data-start="1.43" data-duration="1.36">NOT PASSWORDS<div id="c-strike"></div></div>
+    <div id="c-t2" data-layout-allow-overlap class="c-top clip" data-start="2.79" data-duration="2.61">SECRETS.</div>
+    <div id="c-tag" data-layout-allow-overlap class="clip" data-start="3.59" data-duration="1.81">with AI</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // land inside the laptop screen
+    tl.fromTo("#c-card", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0);
+    // typing then paste
+    tl.fromTo("#c-typed", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "steps(16)" }, 0.3);
+    tl.fromTo("#c-paste", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 0.98);
+    tl.fromTo("#c-input", { scale: 1 }, { scale: 1.03, duration: 0.08, yoyo: true, repeat: 1 }, 0.98);
+    // NOT PASSWORDS gets struck through
+    tl.fromTo("#c-t1", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 1.43);
+    tl.fromTo("#c-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, 2.05);
+    tl.to("#c-t1", { opacity: 0, y: -80, duration: 0.15, ease: "power3.in" }, 2.62);
+    // SECRETS slams, the secret values light up red
+    tl.fromTo("#c-t2", { opacity: 0, scale: 2.4, rotate: -5 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.18, ease: "power4.out" }, 2.79);
+    tl.to("#c-t2", { x: 14, duration: 0.03, yoyo: true, repeat: 5, ease: "none" }, 2.97);
+    tl.to(".c-hot", { backgroundColor: "rgba(216, 31, 38, 0.18)", color: "#b91c1c", duration: 0.15 }, 2.85);
+    tl.fromTo("#c-tag", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, 3.59);
+    // cursor clicks Send, the message goes up into the chat
+    tl.fromTo("#c-cursor", { x: 980, y: 1500 }, { x: 790, y: 1150, duration: 0.6, ease: "power2.inOut" }, 3.6);
+    tl.to("#c-cursor", { scale: 0.82, duration: 0.05, yoyo: true, repeat: 1 }, 4.42);
+    tl.to("#c-send", { scale: 0.88, duration: 0.05, yoyo: true, repeat: 1 }, 4.42);
+    tl.to(["#c-typed", "#c-paste"], { opacity: 0, y: -40, duration: 0.15 }, 4.5);
+    tl.fromTo("#c-sent", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.52);
+    window.__timelines["chat"] = tl;
+  </script>
+</template>

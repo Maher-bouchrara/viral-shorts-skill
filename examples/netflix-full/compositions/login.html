@@ -1,0 +1,74 @@
+﻿<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f3f1ec; font-family: Inter, sans-serif; color: #111; }
+    #l-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(17, 17, 17, 0.06) 2px, transparent 2px), linear-gradient(90deg, rgba(17, 17, 17, 0.06) 2px, transparent 2px); background-size: 90px 90px; }
+    #l-stage { position: absolute; inset: 0; }
+    #l-q { position: absolute; left: 110px; right: 170px; top: 215px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 78px; line-height: 0.95; letter-spacing: -0.03em; }
+    #l-q span { color: #d81f26; }
+    #l-card { position: absolute; left: 140px; width: 740px; top: 450px; height: 860px; background: #fff; border-radius: 44px; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.16), 0 0 0 3px #111; padding: 70px 70px; }
+    #l-lock { width: 84px; height: 84px; background: #d81f26; -webkit-mask: url(assets/icons/lock-key-fill.svg) center / contain no-repeat; mask: url(assets/icons/lock-key-fill.svg) center / contain no-repeat; }
+    #l-title { margin-top: 26px; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; }
+    .l-label { margin-top: 40px; font-size: 32px; font-weight: 600; color: #6b645b; }
+    .l-field { margin-top: 12px; height: 108px; border-radius: 22px; border: 3px solid #d9d4cb; padding: 0 30px; display: flex; align-items: center; font-size: 36px; font-weight: 600; }
+    #l-pass { border-color: #111; gap: 14px; font-size: 64px; letter-spacing: 0.02em; }
+    #l-pass i { font-style: normal; opacity: 0; }
+    #l-caret { width: 4px; height: 56px; background: #111; }
+    #l-btn { margin-top: 54px; height: 118px; border-radius: 24px; background: #d81f26; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+    #l-cursor { position: absolute; left: 0; top: 0; width: 96px; height: 96px; }
+    #l-stamp { position: absolute; left: 140px; right: 160px; top: 810px; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 28px 0; border: 10px solid #d81f26; border-radius: 28px; background: rgba(255, 255, 255, 0.94); color: #d81f26; font-family: "Archivo Black", sans-serif; font-size: 84px; letter-spacing: -0.02em; }
+    #l-x { width: 110px; height: 110px; background: #d81f26; -webkit-mask: url(assets/icons/x-circle-fill.svg) center / contain no-repeat; mask: url(assets/icons/x-circle-fill.svg) center / contain no-repeat; }
+    #l-count { position: absolute; left: 100px; right: 160px; top: 540px; text-align: center; }
+    #l-users { width: 190px; height: 190px; margin: 0 auto; background: #111; -webkit-mask: url(assets/icons/users-three-fill.svg) center / contain no-repeat; mask: url(assets/icons/users-three-fill.svg) center / contain no-repeat; }
+    #l-num { margin-top: 20px; font-family: "Archivo Black", sans-serif; font-size: 116px; letter-spacing: -0.04em; }
+    #l-num span { background: #facc15; padding: 0 18px; }
+    #l-sub { margin-top: 18px; font-size: 54px; font-weight: 800; letter-spacing: -0.02em; }
+    #l-src { margin-top: 14px; font-size: 30px; font-weight: 600; color: #6b645b; }
+  </style>
+  <div id="root" data-composition-id="login" data-width="1080" data-height="1920">
+    <div id="l-grid" data-layout-ignore class="clip" data-start="0" data-duration="3.5"></div>
+    <div id="l-stage" data-layout-allow-overlap class="clip" data-start="0" data-duration="1.75">
+      <div id="l-q">Sharing your<br /><span>password?</span></div>
+      <div id="l-card">
+        <div id="l-lock"></div>
+        <div id="l-title">Sign in</div>
+        <div class="l-label">Email</div>
+        <div class="l-field">my.friend@mail.com</div>
+        <div class="l-label">Password (shared)</div>
+        <div class="l-field" id="l-pass"><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i><div id="l-caret"></div></div>
+        <div id="l-btn">Sign in</div>
+      </div>
+      <img id="l-cursor" src="assets/icons/cursor-fill.svg" alt="" />
+      <div id="l-stamp" data-layout-allow-overlap><div id="l-x"></div>BLOCKED</div>
+    </div>
+    <div id="l-count" data-layout-allow-overlap class="clip" data-start="1.4" data-duration="2.1">
+      <div id="l-users"></div>
+      <div id="l-num"><span>+0</span></div>
+      <div id="l-sub">new paying subscribers</div>
+      <div id="l-src">Netflix, 2023</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // whip-pan in from the right
+    tl.fromTo("#l-stage", { x: 1080, skewX: -8 }, { x: 0, skewX: 0, duration: 0.22, ease: "power3.out" }, 0);
+    tl.fromTo("#l-grid", { x: 300 }, { x: 0, duration: 0.3, ease: "power3.out" }, 0);
+    // password types in, one dot per key
+    document.querySelectorAll("#l-pass i").forEach((d, i) => tl.fromTo(d, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.05 }, 0.08 + i * 0.08));
+    tl.fromTo("#l-caret", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+    // cursor glides to the button and clicks
+    tl.fromTo("#l-cursor", { x: 900, y: 1500 }, { x: 640, y: 1180, duration: 0.45, ease: "power2.inOut" }, 0.3);
+    tl.to("#l-cursor", { scale: 0.82, duration: 0.05, yoyo: true, repeat: 1 }, 0.78);
+    tl.to("#l-btn", { scale: 0.95, duration: 0.05, yoyo: true, repeat: 1 }, 0.78);
+    // BLOCKED stamp slams in, card shakes
+    tl.fromTo("#l-stamp", { opacity: 0, scale: 2.6, rotate: -14 }, { opacity: 1, scale: 1, rotate: -7, duration: 0.16, ease: "power4.out" }, 0.9);
+    tl.to("#l-card", { x: 18, duration: 0.035, yoyo: true, repeat: 7, ease: "none" }, 1.0);
+    tl.to("#l-btn", { backgroundColor: "#5a5a5a", duration: 0.1 }, 0.9);
+    // zoom out and away to the payoff number
+    tl.to("#l-stage", { scale: 0.55, y: -500, opacity: 0, duration: 0.3, ease: "power3.in" }, 1.42);
+    tl.fromTo("#l-count", { opacity: 0, y: 220 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 1.4);
+    const n = { v: 0 }, numEl = document.querySelector("#l-num span");
+    tl.fromTo(n, { v: 0 }, { v: 29500000, duration: 0.75, ease: "power2.out", onUpdate: () => { numEl.textContent = "+" + Math.round(n.v).toLocaleString("en-US"); } }, 1.5);
+    tl.fromTo("#l-num", { scale: 1 }, { scale: 1.12, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, 2.25);
+    window.__timelines["login"] = tl;
+  </script>
+</template>

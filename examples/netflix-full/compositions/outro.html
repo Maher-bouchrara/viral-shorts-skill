@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #031614; font-family: Inter, sans-serif; color: #fff; }
+    #e-glow { position: absolute; inset: 0; background: radial-gradient(700px 700px at 50% 34%, rgba(45, 212, 191, 0.38), transparent 70%); }
+    #e-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(45, 212, 191, 0.25) 2px, transparent 2px); background-size: 40px 40px; }
+    #e-logo { position: absolute; left: 330px; top: 300px; width: 420px; height: 420px; }
+    .e-line { position: absolute; left: 100px; right: 160px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 118px; letter-spacing: -0.03em; line-height: 1; }
+    #e-l1 { top: 790px; }
+    #e-l2 { top: 920px; color: #2dd4bf; }
+    #e-brand { position: absolute; left: 100px; right: 160px; top: 1110px; text-align: center; font-size: 56px; font-weight: 800; letter-spacing: -0.02em; }
+    #e-brand span { color: #2dd4bf; }
+    #e-sub { display: block; margin-top: 10px; font-size: 32px; font-weight: 600; color: #99f6e4; }
+    #e-by { position: absolute; left: 100px; right: 160px; top: 1250px; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 30px; font-weight: 600; color: rgba(255, 255, 255, 0.7); }
+    #e-by img { height: 46px; width: auto; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div id="e-glow" data-layout-ignore class="clip" data-start="0" data-duration="3.6"></div>
+    <div id="e-dots" data-layout-ignore class="clip" data-start="0" data-duration="3.6"></div>
+    <img id="e-logo" class="clip" data-start="0" data-duration="3.6" src="assets/brand/vamiguard-icon-3d.png" alt="VamiGuard" />
+    <div id="e-l1" class="e-line clip" data-start="0.25" data-duration="3.35">Share ideas.</div>
+    <div id="e-l2" class="e-line clip" data-start="1.13" data-duration="2.47">Not secrets.</div>
+    <div id="e-brand" class="clip" data-start="1.35" data-duration="2.25">Vami<span>Guard</span><span id="e-sub">The AI privacy guard for your browser</span></div>
+    <div id="e-by" class="clip" data-start="1.6" data-duration="2.0">by <img src="assets/brand/vamisec-mark.png" alt="VamiSec" /></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e-dots", { y: 0 }, { y: -80, duration: 3.6, ease: "none" }, 0);
+    tl.fromTo("#e-logo", { scale: 0.3, rotate: -20, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 0);
+    tl.to("#e-logo", { y: -14, duration: 0.9, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.5);
+    tl.fromTo("#e-glow", { opacity: 0.4 }, { opacity: 1, duration: 0.6 }, 0);
+    tl.fromTo("#e-l1", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.25);
+    tl.fromTo("#e-l2", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, 1.13);
+    tl.fromTo("#e-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.35);
+    tl.fromTo("#e-by", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.6);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

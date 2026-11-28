@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0d0506; font-family: Inter, sans-serif; color: #fff; }
+    #k-pulse { position: absolute; inset: 0; background: radial-gradient(760px 760px at 50% 48%, rgba(216, 31, 38, 0.35), transparent 70%); }
+    #k-scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 6px); }
+    .k-ico { display: inline-block; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+    #k-msg { position: absolute; left: 150px; width: 700px; top: 560px; padding: 30px 36px; border-radius: 30px 30px 8px 30px; background: #1c1c1e; font-size: 34px; font-weight: 600; line-height: 1.4; box-shadow: 0 0 0 3px #3f3f46; }
+    #k-msg .hot { color: #f87171; }
+    #k-sentok { position: absolute; left: 600px; top: 480px; padding: 6px 18px; border-radius: 14px; background: #27272a; font-size: 30px; font-weight: 700; color: #a1a1aa; }
+    .k-ghost { position: absolute; left: 150px; width: 700px; top: 560px; padding: 30px 36px; font-size: 34px; font-weight: 600; line-height: 1.4; opacity: 0; mix-blend-mode: screen; }
+    #k-gr { color: #ff2d55; }
+    #k-gc { color: #00e5ff; }
+    .k-chip { position: absolute; left: 340px; top: 640px; padding: 12px 22px; border-radius: 16px; background: #27272a; border: 3px solid #f87171; color: #fecaca; font-size: 30px; font-weight: 700; white-space: nowrap; opacity: 0; }
+    .k-top { position: absolute; left: 100px; right: 160px; top: 230px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 112px; line-height: 0.95; letter-spacing: -0.03em; }
+    .k-top span { color: #f43f5e; }
+    .k-row { position: absolute; left: 160px; right: 200px; display: flex; align-items: center; gap: 24px; font-family: "Archivo Black", sans-serif; font-size: 64px; }
+    .k-row .k-ico { width: 80px; height: 80px; color: #f43f5e; --m: url(assets/icons/x-circle-fill.svg); }
+    #k-r1 { top: 930px; }
+    #k-r2 { top: 1060px; }
+  </style>
+  <div id="root" data-composition-id="leak" data-width="1080" data-height="1920">
+    <div id="k-pulse" data-layout-ignore class="clip" data-start="0" data-duration="4.9"></div>
+    <div id="k-scan" data-layout-ignore class="clip" data-start="0" data-duration="4.9"></div>
+    <div id="k-msg" class="clip" data-start="0" data-duration="1.75" data-layout-allow-overlap>Draft a reply to <span class="hot">john.miller@northbank.com</span> using our key <span class="hot">sk-live-4f9a2c71e9</span></div>
+    <div id="k-gr" class="k-ghost clip" data-start="0.95" data-duration="0.5" data-layout-ignore>Draft a reply to john.miller@northbank.com using our key sk-live-4f9a2c71e9</div>
+    <div id="k-gc" class="k-ghost clip" data-start="0.95" data-duration="0.5" data-layout-ignore>Draft a reply to john.miller@northbank.com using our key sk-live-4f9a2c71e9</div>
+    <div id="k-sentok" class="clip" data-start="0.71" data-duration="1.0" data-layout-allow-overlap>Sent ✓</div>
+    <div class="k-chip clip" id="k-c1" data-start="1.2" data-duration="1.6" data-layout-ignore>john.miller@northbank.com</div>
+    <div class="k-chip clip" id="k-c2" data-start="1.2" data-duration="1.6" data-layout-ignore>sk-live-4f9a2c71e9</div>
+    <div class="k-chip clip" id="k-c3" data-start="1.2" data-duration="1.6" data-layout-ignore>northbank.com</div>
+    <div class="k-chip clip" id="k-c4" data-start="1.2" data-duration="1.6" data-layout-ignore>sk-live-…</div>
+    <div class="k-chip clip" id="k-c5" data-start="1.2" data-duration="1.6" data-layout-ignore>john.miller</div>
+    <div class="k-chip clip" id="k-c6" data-start="1.2" data-duration="1.6" data-layout-ignore>4f9a2c71e9</div>
+    <div id="k-head" class="k-top clip" data-start="1.83" data-duration="3.07">YOU CAN'T TAKE IT <span>BACK.</span></div>
+    <div id="k-r1" class="k-row clip" data-start="2.97" data-duration="1.93"><span class="k-ico"></span>Client's email</div>
+    <div id="k-r2" class="k-row clip" data-start="3.85" data-duration="1.05"><span class="k-ico"></span>API key</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k-pulse", { opacity: 0.4 }, { opacity: 1, duration: 0.25, yoyo: true, repeat: 9, ease: "sine.inOut" }, 0);
+    tl.fromTo("#k-msg", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.out" }, 0);
+    tl.fromTo("#k-sentok", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 0.71);
+    // glitch: jitter + split colour ghosts
+    tl.to("#k-msg", { x: 18, skewX: 6, duration: 0.03, yoyo: true, repeat: 9, ease: "none" }, 0.95);
+    tl.fromTo("#k-gr", { opacity: 0.8, x: -14 }, { x: 16, duration: 0.06, yoyo: true, repeat: 7, ease: "none" }, 0.95);
+    tl.fromTo("#k-gc", { opacity: 0.8, x: 14 }, { x: -16, duration: 0.06, yoyo: true, repeat: 7, ease: "none" }, 0.95);
+    tl.to("#k-msg", { opacity: 0, scale: 1.2, duration: 0.15 }, 1.3);
+    // the data flies out of the screen (fixed, seeded directions)
+    const out = [[-620, -820, -40], [560, -760, 35], [-700, 260, -25], [640, 340, 30], [-200, 980, -15], [300, -1100, 20]];
+    out.forEach(([x, y, r], i) => {
+      tl.fromTo("#k-c" + (i + 1), { opacity: 1, x: 0, y: 0, rotate: 0, scale: 0.9 }, { x, y, rotate: r, scale: 1.3, duration: 1.3, ease: "power2.in" }, 1.22 + i * 0.03);
+    });
+    tl.fromTo("#k-head", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, 1.83);
+    tl.to("#k-head", { x: 14, duration: 0.03, yoyo: true, repeat: 5, ease: "none" }, 2.01);
+    tl.fromTo("#k-r1", { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 2.97);
+    tl.fromTo("#k-r2", { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 3.85);
+    // rewind out
+    tl.to("#root", { skewX: -10, x: 1080, duration: 0.15, ease: "power3.in" }, 4.75);
+    window.__timelines["leak"] = tl;
+  </script>
+</template>

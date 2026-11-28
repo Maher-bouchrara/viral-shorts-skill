@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f3f0e8; font-family: Inter, sans-serif; color: #0b0b0b; }
+    #p-lines { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(11, 11, 11, 0.05) 0 2px, transparent 2px 64px); }
+    #p-real { position: absolute; left: 360px; top: 250px; padding: 12px 30px; border-radius: 16px; background: #0b0b0b; color: #fff; font-family: "Archivo Black", sans-serif; font-size: 52px; }
+    #p-num { position: absolute; left: 60px; right: 120px; top: 360px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 460px; line-height: 0.9; letter-spacing: -0.01em; }
+    #p-lab { position: absolute; left: 110px; right: 170px; top: 800px; text-align: center; font-weight: 800; font-size: 54px; line-height: 1.15; letter-spacing: -0.02em; }
+    #p-lab span { background: #1ed760; padding: 0 10px; }
+    #p-ppl { position: absolute; left: 220px; right: 280px; top: 980px; display: flex; justify-content: space-between; }
+    #p-ppl i { width: 96px; height: 96px; background: #0b0b0b; opacity: 0.85; -webkit-mask: url(assets/icons/user-fill.svg) center / contain no-repeat; mask: url(assets/icons/user-fill.svg) center / contain no-repeat; }
+    #p-src { position: absolute; left: 60px; right: 120px; top: 1110px; text-align: center; font-weight: 600; font-size: 30px; color: rgba(11, 11, 11, 0.55); }
+  </style>
+  <div id="root" data-composition-id="stat" data-width="1080" data-height="1920">
+    <div id="p-lines" class="clip" data-start="0" data-duration="5.15" data-layout-ignore></div>
+    <div id="p-real" class="clip" data-start="0.2" data-duration="4.95">IT'S REAL.</div>
+    <div id="p-num" class="clip" data-start="0.3" data-duration="4.85">0%</div>
+    <div id="p-lab" class="clip" data-start="1.3" data-duration="3.85">of pastes into AI hold <span>personal or payment data</span></div>
+    <div id="p-ppl" class="clip" data-start="1.0" data-duration="4.15"><i></i><i></i><i id="p-hit"></i><i></i><i></i></div>
+    <div id="p-src" class="clip" data-start="1.3" data-duration="3.85">LayerX, 2025</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { x: -1080, skewX: 8 }, { x: 0, skewX: 0, duration: 0.25, ease: "power3.out" }, 0);
+    tl.fromTo("#p-real", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" }, 0.2);
+    const n = { v: 0 }, el = document.querySelector("#p-num");
+    tl.fromTo(n, { v: 0 }, { v: 22, duration: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(n.v) + "%"; } }, 0.3);
+    tl.fromTo("#p-num", { scale: 1 }, { scale: 1.08, duration: 0.08, yoyo: true, repeat: 1 }, 1.4);
+    tl.fromTo("#p-lab", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 1.3);
+    tl.fromTo("#p-ppl i", { opacity: 0, y: 30 }, { opacity: 0.85, y: 0, duration: 0.15, stagger: 0.04, ease: "power3.out" }, 1.0);
+    tl.to("#p-hit", { backgroundColor: "#e50914", scale: 1.25, duration: 0.2, ease: "back.out(3)" }, 1.32);
+    tl.fromTo("#p-src", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.3);
+    tl.fromTo("#p-num", { color: "#0b0b0b" }, { color: "#e50914", duration: 0.2 }, 3.64);
+    window.__timelines["stat"] = tl;
+  </script>
+</template>

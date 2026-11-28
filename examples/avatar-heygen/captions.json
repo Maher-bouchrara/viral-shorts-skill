@@ -1,0 +1,16 @@
+{
+  "total": 19.3,
+  "top": 585,
+  "groups": [
+    { "text": "Did you paste anything", "start": 1.76, "end": 2.88 },
+    { "text": "into ChatGPT today?", "start": 2.88, "end": 4.4 },
+    { "text": "A client email?", "start": 4.48, "end": 5.5 },
+    { "text": "An API key?", "start": 5.52, "end": 6.8 },
+    { "text": "Relax. VamiGuard caught it.", "start": 6.96, "end": 9.0 },
+    { "text": "It spots sensitive data", "start": 9.12, "end": 10.5 },
+    { "text": "right in the chat", "start": 10.56, "end": 11.3 },
+    { "text": "and swaps it for a placeholder", "start": 11.36, "end": 13.1 },
+    { "text": "before it ever leaves your browser.", "start": 13.12, "end": 15.0 },
+    { "text": "Your data stays yours.", "start": 15.12, "end": 16.8 }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "w0",
+    "text": "A",
+    "start": 0,
+    "end": 0.16
+  },
+  {
+    "id": "w1",
+    "text": "client",
+    "start": 0.16,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "email,",
+    "start": 0.48,
+    "end": 1.04
+  },
+  {
+    "id": "w3",
+    "text": "an",
+    "start": 1.04,
+    "end": 1.2
+  },
+  {
+    "id": "w4",
+    "text": "API",
+    "start": 1.2,
+    "end": 1.76
+  },
+  {
+    "id": "w5",
+    "text": "key.",
+    "start": 1.76,
+    "end": 2.08
+  }
+]

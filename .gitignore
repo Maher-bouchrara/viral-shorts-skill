@@ -1,0 +1,24 @@
+# HyperFrames caches, snapshots and renders
+**/.hyperframes/
+**/snaps*/
+**/renders/
+node_modules/
+
+# local Claude settings may hold private data
+.claude/settings.local.json
+
+# personal likeness and third-party recordings: never in git
+examples/avatar-heygen/raw/
+examples/avatar-heygen/assets/avatar/
+examples/avatar-heygen/assets/voice/
+
+# Pixabay sound effects: fetched from HyperFrames, never redistributed
+**/assets/sfx/*.mp3
+
+# VamiSec / VamiGuard company files: not public
+examples/*/assets/brand/
+examples/*/cover/vamisec-mark.png
+examples/*/cover/maker-logo.png
+examples/*/assets/avatar/*.mp4
+
+**/snap/

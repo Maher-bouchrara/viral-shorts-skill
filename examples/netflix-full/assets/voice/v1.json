@@ -1,0 +1,62 @@
+[
+  {
+    "id": "w0",
+    "text": "Netflix",
+    "start": 0,
+    "end": 0.56
+  },
+  {
+    "id": "w1",
+    "text": "made",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "id": "w2",
+    "text": "billions",
+    "start": 0.8,
+    "end": 1.28
+  },
+  {
+    "id": "w3",
+    "text": "by",
+    "start": 1.44,
+    "end": 1.68
+  },
+  {
+    "id": "w4",
+    "text": "stopping",
+    "start": 1.68,
+    "end": 2.16
+  },
+  {
+    "id": "w5",
+    "text": "one",
+    "start": 2.16,
+    "end": 2.24
+  },
+  {
+    "id": "w6",
+    "text": "thing,",
+    "start": 2.32,
+    "end": 2.72
+  },
+  {
+    "id": "w7",
+    "text": "sharing",
+    "start": 2.72,
+    "end": 3.12
+  },
+  {
+    "id": "w8",
+    "text": "your",
+    "start": 3.12,
+    "end": 3.2
+  },
+  {
+    "id": "w9",
+    "text": "password.",
+    "start": 3.2,
+    "end": 3.76
+  }
+]

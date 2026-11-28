@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0b0b; }
+    .k { position: absolute; left: 170px; width: 680px; top: 330px; height: 860px; border-radius: 56px; padding: 70px 60px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 50px 90px rgba(0, 0, 0, 0.6); transform-origin: 50% 100%; }
+    .k small { font-family: Inter, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .k b { font-family: "League Gothic", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 0.85; }
+    #k1 { background: #1ed760; color: #0b0b0b; }
+    #k1 b { font-size: 260px; }
+    #k2 { background: #f5f5f0; color: #0b0b0b; }
+    #k2 b { font-size: 230px; }
+    #k3 { background: #121212; color: #fff; box-shadow: 0 0 0 6px #1ed760, 0 50px 90px rgba(0, 0, 0, 0.6); }
+    #k3 b { font-size: 300px; color: #1ed760; }
+    .k i { font-style: normal; font-family: Inter, sans-serif; font-weight: 700; font-size: 44px; opacity: 0.75; }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="k1" class="k clip" data-start="0" data-duration="1.05"><small>Your top genre</small><b>Lo-fi</b><i>you played it on repeat</i></div>
+    <div id="k2" class="k clip" data-start="0.9" data-duration="1.05"><small>Minutes listened</small><b>48,213</b><i>that's 33 days of music</i></div>
+    <div id="k3" class="k clip" data-start="1.8" data-duration="0.9"><small>You are in the</small><b>Top 1%</b><i>of this artist's fans</i></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k1", { y: 700, rotate: 8, opacity: 0 }, { y: 0, rotate: -2, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 0);
+    tl.to("#k1", { x: -1000, rotate: -20, duration: 0.18, ease: "power3.in" }, 0.87);
+    tl.fromTo("#k2", { y: 700, rotate: -8, opacity: 0 }, { y: 0, rotate: 2, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.9);
+    tl.to("#k2", { x: 1000, rotate: 20, duration: 0.18, ease: "power3.in" }, 1.77);
+    tl.fromTo("#k3", { scale: 0.4, rotate: 10, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 1.8);
+    tl.to("#k3", { scale: 1.06, duration: 0.6, ease: "none" }, 2.1);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>

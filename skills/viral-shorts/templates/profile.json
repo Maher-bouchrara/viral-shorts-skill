@@ -1,0 +1,20 @@
+{
+  "id": "my-product",
+  "name": "My Product",
+  "oneLiner": "What it does, in fifteen words or fewer.",
+  "problem": "The pain it removes, in the viewer's own words.",
+  "audience": "Who buys it and who uses it.",
+  "features": [
+    "Real feature 1, as it really works",
+    "Real feature 2",
+    "Real feature 3"
+  ],
+  "screens": ["assets/screen-1.png"],
+  "colors": { "primary": "#0d9488", "accent": "#facc15", "ink": "#111111", "paper": "#f4f4f5" },
+  "logo": "assets/logo.svg",
+  "voice": "af_heart",
+  "closingLines": ["A short memorable end line."],
+  "cta": { "text": "Try it free", "url": "" },
+  "sources": ["README.md"],
+  "status": "draft"
+}

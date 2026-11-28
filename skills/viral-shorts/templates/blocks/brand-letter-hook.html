@@ -1,0 +1,45 @@
+﻿<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070709; }
+    #h-glow { position: absolute; inset: 0; background: radial-gradient(760px 900px at 50% 46%, rgba(216, 31, 38, 0.42), rgba(216, 31, 38, 0.08) 55%, transparent 75%); }
+    /* blurred brand letter: suggests the brand, never shows its real logo */
+    #h-n { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 1250px; line-height: 1; color: #d81f26; filter: blur(26px); opacity: 0.75; }
+    #h-sweep { position: absolute; left: -600px; top: -200px; width: 380px; height: 2400px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent); transform-origin: 50% 50%; }
+    #h-vig { position: absolute; inset: 0; background: radial-gradient(900px 1300px at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.85)); }
+    .h-line { position: absolute; left: 100px; right: 160px; text-align: center; font-family: "Archivo Black", sans-serif; color: #fff; letter-spacing: -0.03em; line-height: 0.92; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+    #h-t1 { top: 470px; font-size: 150px; letter-spacing: 0.02em; }
+    #h-t2 { top: 690px; font-size: 120px; }
+    #h-t2 b { display: block; font-size: 165px; color: #facc15; }
+    #h-t3 { top: 470px; font-size: 118px; }
+    #h-t4 { top: 700px; font-size: 240px; color: #facc15; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="h-glow" data-layout-ignore class="clip" data-start="0" data-duration="2.95"></div>
+    <div id="h-n" data-layout-ignore class="clip" data-start="0" data-duration="2.95">N</div>
+    <div id="h-sweep" data-layout-ignore class="clip" data-start="0" data-duration="2.95"></div>
+    <div id="h-vig" data-layout-ignore class="clip" data-start="0" data-duration="2.95"></div>
+    <div id="h-t1" data-layout-allow-overlap class="h-line clip" data-start="0" data-duration="1.62">NETFLIX</div>
+    <div id="h-t2" data-layout-allow-overlap class="h-line clip" data-start="0.79" data-duration="0.83">MADE<b>BILLIONS&hellip;</b></div>
+    <div id="h-t3" data-layout-allow-overlap class="h-line clip" data-start="1.66" data-duration="1.29">BY STOPPING</div>
+    <div id="h-t4" class="h-line clip" data-start="2.38" data-duration="0.57">ONE<br />THING.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // slow cinematic push into the blurred letter, blur breathing but never sharp
+    tl.fromTo("#h-n", { scale: 1.0 }, { scale: 1.22, duration: 2.95, ease: "none" }, 0);
+    tl.fromTo("#h-glow", { opacity: 0.7 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#h-sweep", { x: 0, rotate: 18 }, { x: 2000, rotate: 18, duration: 0.9, ease: "power2.inOut" }, 0.05);
+    // NETFLIX is on screen at frame 0 (thumbnail), then gets a tiny settle
+    tl.fromTo("#h-t1", { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#h-t2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, 0.79);
+    tl.to(["#h-t1", "#h-t2"], { y: -260, opacity: 0, duration: 0.18, ease: "power3.in" }, 1.46);
+    tl.fromTo("#h-t3", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 1.66);
+    tl.fromTo("#h-t4", { opacity: 0, scale: 2.4, rotate: -6 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.18, ease: "power4.out" }, 2.38);
+    // impact shake on ONE THING
+    tl.to("#h-t4", { x: 14, duration: 0.03, yoyo: true, repeat: 5, ease: "none" }, 2.56);
+    tl.to("#h-t3", { opacity: 0.35, duration: 0.15 }, 2.38);
+    // whip-pan out to the next scene
+    tl.to("#root", { x: -1080, skewX: 8, duration: 0.12, ease: "power3.in" }, 2.83);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
