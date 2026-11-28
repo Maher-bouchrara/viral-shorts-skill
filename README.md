@@ -1,85 +1,139 @@
-# Viral Shorts Skill
+<div align="center">
 
-A Claude Code skill that turns any product into premium, viral-style vertical shorts
-(YouTube Shorts, Instagram Reels, TikTok, LinkedIn).
+# 🎬 Viral Shorts Skill
 
-Every short hooks with something famous (Netflix, Spotify, Facebook…), keeps people watching
-with constant motion and sound, and lands on your product at the end. You get one folder per
-short with exactly what you need to post it:
+**Turn any product into premium, viral-style vertical shorts.**
+Idea → script → video → thumbnail → caption, ready to post.
+
+YouTube Shorts · Instagram Reels · TikTok · LinkedIn
+
+</div>
+
+## Examples
+
+<table>
+<tr>
+<td align="center" width="50%">
+<a href="docs/media/netflix-short.mp4"><img src="docs/media/netflix-preview.gif" width="260" alt="Netflix hook short" /></a><br />
+<b>Famous hook</b> · 29 s<br />
+<sub>"Netflix made billions by stopping ONE thing…" → AI data leaks → the product saves it</sub><br />
+<a href="docs/media/netflix-short.mp4">▶ Watch full video</a>
+</td>
+<td align="center" width="50%">
+<a href="docs/media/avatar-presenter-short.mp4"><img src="docs/media/avatar-preview.gif" width="260" alt="Avatar presenter short" /></a><br />
+<b>AI avatar presenter</b> · 19 s<br />
+<sub>Presenter opens big, glides to the top, the product demo plays below</sub><br />
+<a href="docs/media/avatar-presenter-short.mp4">▶ Watch full video</a>
+</td>
+</tr>
+</table>
+
+<p align="center">
+<img src="docs/media/netflix-thumbnail.jpg" width="160" alt="Thumbnail example" />
+&nbsp;&nbsp;
+<img src="docs/media/spotify-thumbnail.jpg" width="160" alt="Thumbnail example" />
+<br /><sub>Generated thumbnails</sub>
+</p>
+
+## What you get
+
+One folder per short, ready to post by hand or by automation:
 
 ```text
-ready/<date>-<slug>/
-├── video.mp4        1080×1920, 30–40 s, burned-in captions, music and sound effects
+ready/<date>-<name>/
+├── video.mp4        1080×1920 · 20–40 s · captions burned in · music + sound effects
 ├── thumbnail.jpg    click-worthy cover
-└── caption.txt      TITLE / DESCRIPTION / HASHTAGS / CREDITS (+ LINKEDIN)
+└── caption.txt      TITLE · DESCRIPTION · HASHTAGS · CREDITS (+ LINKEDIN version)
 ```
 
-## What it does
+## How it works
 
-1. **Learns your product** from what you already have: a GitHub repo, a folder, a website,
-   a README or pictures. You approve the profile once.
-2. **Pitches 3 ideas** with a famous hook, a checked fact (source + year) and a twist that
-   bridges to your product. It never repeats the angle of your last short.
-3. **Writes the script** and asks the language (English, German, French, Arabic), the voice
-   (free local Kokoro or HeyGen) and the style.
-4. **Builds the video** in [HyperFrames](https://hyperframes.heygen.com): kinetic headlines,
-   punch-ins, whip-pans, counters, glass stat cards, chat demos, captions with the active
-   word highlighted, a sound on every action. Optional presenter: a free 3D robot, or a
-   human avatar in a circle that opens big in the middle and then glides to the top while
-   the product animation plays below.
-5. **Checks quality** (hook at frame 0, product after 70 %, loudness −16…−14 LUFS, no errors)
-   and fills the ready folder.
+The skill asks first, then works step by step and stops for your OK.
 
-Brand-safe by design: famous brands are named and hinted (blurred logo shape, brand colours)
-but never copied; every fact shows its source; no real company is accused of anything.
+| Step | What happens |
+|---|---|
+| **1. Kickoff** | Which product and company (its logo goes in) · avatar or not · your idea or mine · story style: *famous hook*, *storytelling* or *use case* |
+| **2. Product** | Learns your product once from a repo, folder, website, README or pictures |
+| **3. Ideas** | 3 ideas with a famous hook and a checked fact (source + year), or your idea tailored |
+| **4. Script** | Beat-by-beat script · language (EN, DE, FR, AR) · voice · editing style |
+| **5. Build** | Kinetic headlines, punch-ins, whip-pans, counters, glass stat cards, product demo, sound on every action |
+| **6. Check** | Hook at frame 0 · product after 70 % · loudness −16…−14 LUFS · no errors |
+| **7. Deliver** | Video + thumbnail + caption in the ready folder |
+
+## Avatars
+
+| Option | Cost | How |
+|---|---|---|
+| **None** | Free | Text, UI and motion carry the story |
+| **3D robot** | Free (CC0) | Built-in character with wave, nod, thumbs-up, dance and facial expressions |
+| **Human AI avatar** | HeyGen plan | Create your digital twin or pick an avatar in [HeyGen](https://www.heygen.com), generate the talking clip from the script, export the MP4 and give it to the skill |
+| **Your own clip** | Free | Film yourself on the phone (vertical, good light) |
+
+Human avatars are shown **in a clean circle**, never cut out: the circle opens big in the
+middle, glides to the top, and the product animation plays below.
+
+> HeyGen's free plan watermarks videos and doesn't allow downloads. A screen recording works
+> for tests; use a paid export for real posts.
+
+## Voiceover
+
+| Option | Languages | Cost |
+|---|---|---|
+| **Kokoro** (local, default) | English (`af_heart`), French (`ff_siwis`) | Free, runs on your PC |
+| **HeyGen voices / voice clone** | Many, incl. German and Arabic | HeyGen plan |
+| **The avatar's own voice** | Any | Comes with the HeyGen clip or your recording |
+
+Captions are generated from the real voice timing, written with the script's exact words,
+and burned into the video with the spoken word highlighted.
+
+## Music and sound
+
+- Music: "Inspired" by Kevin MacLeod (CC BY 4.0); the credit goes into `caption.txt`.
+- Sound effects: HyperFrames' bundled Pixabay sounds (typing, click, whoosh, pop, impact…),
+  fetched automatically at setup.
+
+## Brand safety
+
+Famous brands are named and hinted (blurred logo shape, brand colours) but never copied: no
+real logos, intros or jingles. Every fact shows its source. Real companies are never accused
+of anything; people in scenarios are fictional.
 
 ## Install
 
-Requirements: [Claude Code](https://claude.com/claude-code), Node.js 20+, ffmpeg.
-HyperFrames runs through `npx` (pinned to `hyperframes@0.9.99`).
+Needs [Claude Code](https://claude.com/claude-code), Node.js 20+ and ffmpeg.
+Video rendering uses [HyperFrames](https://hyperframes.heygen.com) through `npx`.
 
 ```bash
 git clone https://github.com/Maher-bouchrara/viral-shorts-skill.git
+ln -s "$PWD/viral-shorts-skill/skills/viral-shorts" ~/.claude/skills/viral-shorts
 ```
 
-Link or copy the skill folder into your Claude skills:
+On Windows:
 
 ```powershell
 New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\viral-shorts" -Target "<repo>\skills\viral-shorts"
 ```
 
-```bash
-ln -s "<repo>/skills/viral-shorts" ~/.claude/skills/viral-shorts
-```
-
-Your private data (product profiles, shorts, history, ready folders) lives outside the repo in
-`~/Documents/viral-shorts/` (override with `VIRAL_SHORTS_WORKSPACE`).
+Your profiles, shorts and ready folders live in `~/Documents/viral-shorts/`
+(override with `VIRAL_SHORTS_WORKSPACE`).
 
 ## Use
 
-Open Claude Code and say, for example:
-
-- "add my product from https://github.com/me/my-app"
-- "make the next short for my-app"
-- "give me 3 short ideas for my-app"
-
-The skill stops for your OK at each step: profile, idea, script, frames and thumbnail.
-
-## Repo layout
+In Claude Code, just say:
 
 ```text
-skills/viral-shorts/     the skill: SKILL.md, references/, templates/ (14 scene blocks + covers), scripts/, assets/
-examples/                reference projects (Netflix hook, full short, 3D avatar, human-avatar presenter)
-specs/                   the specification, plan and tasks (built with GitHub spec-kit)
+make a new short
 ```
 
-Examples need your own logos in `assets/brand/` (company brand files are not included) and
-the sound effects (`node skills/viral-shorts/scripts/fetch-sfx.mjs <example>/assets/sfx`).
+or `add my product from https://github.com/me/my-app` · `give me 3 short ideas for my-app`.
+
+## Roadmap
+
+- Scheduled posting to YouTube, Instagram, TikTok and LinkedIn through n8n + Upload-Post
+- Fully automatic weekly shorts
 
 ## Credits
 
-- Music: "Inspired" by Kevin MacLeod (incompetech.com), CC BY 4.0. Credit it in every post that uses it.
-- Sound effects: HyperFrames' bundled Pixabay sounds (Pixabay Content License), fetched at
-  setup, not redistributed here.
-- 3D robot: RobotExpressive by Tomás Laulhé, modified by Don McCurdy, CC0 1.0.
-- Icons: [Phosphor Icons](https://phosphoricons.com) (MIT).
+Music by Kevin MacLeod (CC BY 4.0) · Sound effects from Pixabay via HyperFrames ·
+3D robot "RobotExpressive" by Tomás Laulhé, modified by Don McCurdy (CC0) ·
+Icons by [Phosphor](https://phosphoricons.com) (MIT) · Built with [GitHub Spec Kit](https://github.com/github/spec-kit).
