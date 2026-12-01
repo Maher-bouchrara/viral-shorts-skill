@@ -17,13 +17,14 @@
       #maker { position: absolute; left: 420px; top: 150px; width: 240px; height: 46px; object-fit: contain; }
       .t { position: absolute; left: 50px; right: 110px; text-align: center; font-family: "League Gothic", sans-serif; text-transform: uppercase; line-height: 0.86; white-space: nowrap; }
       #t1 { top: 250px; font-size: 330px; letter-spacing: 0.04em; color: #ffffff; text-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); }
-      #t2 { top: 545px; font-size: 175px; letter-spacing: 0.18em; color: transparent; -webkit-text-stroke: 4px rgba(255, 255, 255, 0.85); }
+      #t2 { top: 545px; font-size: 175px; letter-spacing: 0.18em; color: #ffffff; text-shadow: 0 6px 0 #000, 0 14px 40px rgba(0, 0, 0, 0.9); }
       #t3 { top: 705px; font-size: 330px; letter-spacing: 0.02em; color: #e50914; text-shadow: 0 0 60px rgba(229, 9, 20, 0.45), 0 18px 40px rgba(0, 0, 0, 0.9); }
       #rule { position: absolute; left: 330px; right: 390px; top: 1060px; height: 6px; background: #e50914; }
       #num { top: 1100px; font-size: 300px; letter-spacing: 0.01em; color: #ffffff; text-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); }
       #tag { position: absolute; left: 0; right: 60px; top: 1370px; display: flex; justify-content: center; }
-      #tag span { padding: 10px 24px 12px; background: #e50914; border-radius: 4px; font-weight: 900; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase; }
-      #sub { position: absolute; left: 60px; right: 120px; top: 1520px; text-align: center; font-weight: 700; font-size: 50px; color: rgba(255, 255, 255, 0.8); }
+      #tag span { padding: 12px 26px 14px; background: #ffffff; color: #0a0a0a; border-radius: 4px; font-weight: 900; font-size: 38px; letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7); }
+      #tag span b { color: #e50914; }
+      #sub { position: absolute; left: 60px; right: 120px; top: 1520px; text-align: center; font-weight: 800; font-size: 52px; color: #ffffff; text-shadow: 0 4px 0 #000, 0 10px 30px rgba(0, 0, 0, 0.9); }
       #sub b { color: #fff; font-weight: 900; }
     </style>
   </head>
@@ -39,8 +40,8 @@
       <div id="t3" class="t clip" data-start="0" data-duration="1">1 thing</div>
       <div id="rule" class="clip" data-start="0" data-duration="1"></div>
       <div id="num" class="t clip" data-start="0" data-duration="1">+29.5M</div>
-      <div id="tag" class="clip" data-start="0" data-duration="1"><span>New paying subscribers · 2023</span></div>
-      <div id="sub" class="clip" data-start="0" data-duration="1">…and your team does it <b>every day</b></div>
+      <div id="tag" class="clip" data-start="0" data-duration="1"><span>New paying subscribers · <b>2023</b></span></div>
+      <div id="sub" class="clip" data-start="0" data-duration="1">…and your team does it every day</div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });

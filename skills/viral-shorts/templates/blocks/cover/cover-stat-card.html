@@ -5,25 +5,26 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Thumbnail v2: black cinematic, condensed premium type, one red accent, glass stat card. */
+      /* Thumbnail: stacked condensed title (solid / outline / red), the stat set in the same
+         Netflix-style type (huge number + small red label), filling the whole screen. */
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
-      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
-      #floor { position: absolute; inset: 0; background: radial-gradient(760px 420px at 50% 44%, rgba(229, 9, 20, 0.22), transparent 70%), radial-gradient(900px 700px at 50% 30%, rgba(255, 255, 255, 0.06), transparent 70%); }
-      #bgn { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 1500px; line-height: 1; color: #b20710; filter: blur(24px); opacity: 0.55; }
-      #shade { position: absolute; inset: 0; background: radial-gradient(700px 900px at 50% 42%, rgba(5, 5, 6, 0.35), transparent 75%); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Inter, sans-serif; color: #fff; }
+      #floor { position: absolute; inset: 0; background: radial-gradient(800px 700px at 50% 42%, rgba(229, 9, 20, 0.24), transparent 70%); }
+      #bgn { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 1700px; line-height: 1; color: #b20710; filter: blur(24px); opacity: 0.55; }
+      #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 5, 6, 0.2), rgba(5, 5, 6, 0) 30%, rgba(5, 5, 6, 0) 60%, rgba(5, 5, 6, 0.75) 100%); }
       #grain { position: absolute; inset: 0; opacity: 0.035; background-image: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px); }
-      .t { position: absolute; left: 60px; right: 120px; text-align: center; font-family: "League Gothic", sans-serif; text-transform: uppercase; line-height: 0.86; white-space: nowrap; }
+      #maker { position: absolute; left: 420px; top: 150px; width: 240px; height: 46px; object-fit: contain; }
+      .t { position: absolute; left: 50px; right: 110px; text-align: center; font-family: "League Gothic", sans-serif; text-transform: uppercase; line-height: 0.86; white-space: nowrap; }
       #t1 { top: 250px; font-size: 330px; letter-spacing: 0.04em; color: #ffffff; text-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); }
-      #t2 { top: 545px; font-size: 170px; letter-spacing: 0.18em; color: transparent; -webkit-text-stroke: 4px rgba(255, 255, 255, 0.85); }
-      #t3 { top: 700px; font-size: 300px; letter-spacing: 0.02em; color: #e50914; text-shadow: 0 0 60px rgba(229, 9, 20, 0.45), 0 18px 40px rgba(0, 0, 0, 0.9); }
-      #card { position: absolute; left: 210px; right: 270px; top: 1000px; padding: 26px 34px; border-radius: 30px; background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.18); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6); display: flex; align-items: center; gap: 26px; }
-      #arrow { width: 92px; height: 92px; border-radius: 24px; background: #22c55e; display: flex; align-items: center; justify-content: center; }
-      #arrow i { width: 56px; height: 56px; background: #04140a; -webkit-mask: url(arrow-up-right-bold.svg) center / contain no-repeat; mask: url(arrow-up-right-bold.svg) center / contain no-repeat; }
-      #num { font-family: Inter, sans-serif; font-weight: 800; font-size: 76px; letter-spacing: -0.03em; color: #fff; line-height: 1; }
-      #lab { font-family: Inter, sans-serif; font-weight: 600; font-size: 30px; color: rgba(255, 255, 255, 0.62); margin-top: 6px; }
-      #maker { position: absolute; left: 420px; top: 175px; width: 240px; height: 46px; object-fit: contain; opacity: 0.92; }
-      #sub { position: absolute; left: 60px; right: 120px; top: 1210px; text-align: center; font-family: Inter, sans-serif; font-weight: 700; font-size: 46px; color: rgba(255, 255, 255, 0.78); }
+      #t2 { top: 545px; font-size: 175px; letter-spacing: 0.18em; color: #ffffff; text-shadow: 0 6px 0 #000, 0 14px 40px rgba(0, 0, 0, 0.9); }
+      #t3 { top: 705px; font-size: 330px; letter-spacing: 0.02em; color: #e50914; text-shadow: 0 0 60px rgba(229, 9, 20, 0.45), 0 18px 40px rgba(0, 0, 0, 0.9); }
+      #rule { position: absolute; left: 330px; right: 390px; top: 1060px; height: 6px; background: #e50914; }
+      #num { top: 1100px; font-size: 300px; letter-spacing: 0.01em; color: #ffffff; text-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); }
+      #tag { position: absolute; left: 0; right: 60px; top: 1370px; display: flex; justify-content: center; }
+      #tag span { padding: 12px 26px 14px; background: #ffffff; color: #0a0a0a; border-radius: 4px; font-weight: 900; font-size: 38px; letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7); }
+      #tag span b { color: #e50914; }
+      #sub { position: absolute; left: 60px; right: 120px; top: 1520px; text-align: center; font-weight: 800; font-size: 52px; color: #ffffff; text-shadow: 0 4px 0 #000, 0 10px 30px rgba(0, 0, 0, 0.9); }
       #sub b { color: #fff; font-weight: 900; }
     </style>
   </head>
@@ -33,12 +34,14 @@
       <div id="bgn" class="clip" data-start="0" data-duration="1" data-layout-ignore>N</div>
       <div id="shade" class="clip" data-start="0" data-duration="1" data-layout-ignore></div>
       <div id="grain" class="clip" data-start="0" data-duration="1" data-layout-ignore></div>
+      <img id="maker" class="clip" data-start="0" data-duration="1" src="maker-logo.png" alt="VamiSec" />
       <div id="t1" class="t clip" data-start="0" data-duration="1">Netflix</div>
       <div id="t2" class="t clip" data-start="0" data-duration="1">stopped</div>
       <div id="t3" class="t clip" data-start="0" data-duration="1">1 thing</div>
-      <div id="card" class="clip" data-start="0" data-duration="1"><div id="arrow"><i></i></div><div><div id="num">+29.5M</div><div id="lab">paying subscribers · 2023</div></div></div>
-      <img id="maker" class="clip" data-start="0" data-duration="1" src="maker-logo.png" alt="VamiSec" />
-      <div id="sub" class="clip" data-start="0" data-duration="1">…and your team does it <b>every day</b></div>
+      <div id="rule" class="clip" data-start="0" data-duration="1"></div>
+      <div id="num" class="t clip" data-start="0" data-duration="1">+29.5M</div>
+      <div id="tag" class="clip" data-start="0" data-duration="1"><span>New paying subscribers · <b>2023</b></span></div>
+      <div id="sub" class="clip" data-start="0" data-duration="1">…and your team does it every day</div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });

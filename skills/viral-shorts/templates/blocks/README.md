@@ -19,7 +19,7 @@ are local (0 = scene start). Keep the motion and sound habits; change the words.
 | `product-save-rewind.html` | Netflix | Rewind label, then product flags + redacts (badge, Redact PII, placeholders) | product |
 | `product-save.html` | Spotify | Same product demo without rewind, condensed headline | product |
 | `logo-outro.html` | both | 3D logo, two-line ending, product name, "by <maker logo>" | ending |
-| `cover/cover-stat-card.html` | Netflix | Thumbnail: brand letter hint, 3 headline lines, glass stat card, maker logo | thumbnail |
+| `cover/cover-stat-card.html` | Netflix | Thumbnail: brand letter hint, 3 solid headline lines, giant number in title font + white label strip, maker logo | thumbnail |
 | `cover/cover-brand-logo.html` | Spotify | Thumbnail: brand logo-shape hint, 3 headline lines, glass card with icon tile | thumbnail |
 
 The product blocks show VamiGuard's real behaviour (badge → Redact PII → `<EMAIL_1>`); for

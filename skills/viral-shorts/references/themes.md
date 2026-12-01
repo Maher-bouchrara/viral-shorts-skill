@@ -6,8 +6,15 @@
    huge and bold, cinematic like a streaming title. Body and numbers in `Inter` 700–800.
 2. **One accent colour, used once.** Background dark (or light) and calm; the accent goes on
    the single key phrase only ("1 THING"). Never a red card on a red background.
-3. **Every line looks different.** Line 1 solid white, line 2 outline or lighter weight,
-   line 3 the accent. Two adjacent lines never share colour and style.
+0. **Every word must be read instantly (hard rule, thumbnails and video).** Solid fills
+   only: no outline-only text, no faded/transparent text (opacity < 1 or rgba alpha < 0.9) for
+   anything meant to be read. Text never sits on a background of its own colour family (no red
+   label on a red glow): use a contrasting solid strip instead (white strip + black text, or
+   black strip + white text). White text over imagery gets a dark drop shadow. Aim for at
+   least 4.5:1 contrast; check every frame and cover before showing it.
+3. **Every line looks different, all solid.** Vary size, letter-spacing and colour (white /
+   white wide-spaced / accent) — never by making a line outline or faded. Two adjacent lines
+   never share colour and size.
 4. **Stats are set in the same type as the title, not in a card.** A huge number in the
    title font (e.g. `+29.5M` in League Gothic, white), a thin accent rule above it, and one
    small label strip in the brand colour under it (`NEW PAYING SUBSCRIBERS · 2023`, white
