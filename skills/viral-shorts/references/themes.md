@@ -8,16 +8,14 @@
    the single key phrase only ("1 THING"). Never a red card on a red background.
 3. **Every line looks different.** Line 1 solid white, line 2 outline or lighter weight,
    line 3 the accent. Two adjacent lines never share colour and style.
-4. **Stats are crisp, solid UI cards.** Never see-through glass over a busy or blurred
-   background (it reads as blurry). Default: a solid white "ticker" card, slightly tilted
-   (−2°), a coloured icon tile (green ↗ growth, red ↘ loss), big black `Inter 900` number, one
-   grey label line with the year in the tile colour, strong drop shadow. Other card styles to
-   rotate (see the variety rules below): solid dark card with a coloured left bar; bare giant
-   number with an underline stroke; receipt / sticker card; phone notification card.
+4. **Stats are set in the same type as the title, not in a card.** A huge number in the
+   title font (e.g. `+29.5M` in League Gothic, white), a thin accent rule above it, and one
+   small label strip in the brand colour under it (`NEW PAYING SUBSCRIBERS · 2023`, white
+   bold spaced caps). Never a see-through glass card (it reads as blurry) and no UI widgets.
 5. **2–5 huge words + one small subline** with the curiosity gap ("…and your team does it
    every day").
-6. **Keep it inside 160–1330 px from the top** (the platform UI covers the rest). Background
-   glow sits behind the accent, not at the edges.
+6. **Use the whole screen.** Spread the composition from the top (~150 px) to about 1600 px;
+   no big empty half. Background glow sits behind the accent, not at the edges.
 7. **No real logo**; the brand name in our own type and colours is fine, but never its
    wordmark colour + shape together (e.g. NETFLIX in red condensed caps = their logo → use white).
 8. **Brand hint in the background**: the brand's logo shape (Phosphor brand icon such as
@@ -30,26 +28,25 @@
    small and centred at the top of the safe zone (~175 px from the top, ~46 px high) on every
    thumbnail, and as "by <logo>" under the product name in every outro.
 
-Reference: `examples/netflix-full/cover/` (white ticker card version).
+Reference: `examples/netflix-full/cover/`.
 
 ## Speak the hook brand's design language (most important)
 
-The thumbnail and the hook scenes must **look like the brand we talk about**: use the whole
-screen and rebuild that brand's own UI patterns with our story in them (our own drawing, no
-copied artwork). A generic title + card is not enough.
+The thumbnail and the hook scenes follow the **look and feel** of the brand we talk about:
+its type style, colours, textures and mood, across the whole screen. This means **fonts,
+colours and typographic treatment, not UI widgets**: never add buttons, player bars or app
+chrome to a thumbnail (the user rejected a Netflix "Play / More Info" version).
 
-| Hook brand | Design language to rebuild |
+| Hook brand | Type and colour language |
 |---|---|
-| Netflix | full-screen title page: key art fading to black, "N · SERIES"-style kicker, big condensed title, red TOP 10 badge, green match/number line, rating boxes (2023 · HD), white ▶ Play + grey ⓘ More Info buttons, "Continue watching" tiles with red progress bars |
-| Spotify | black + green: now-playing screen (big square art, title/artist, scrubber, green ▶ button), Wrapped story cards (bold colour blocks, giant numbers), playlist rows |
-| Facebook / Meta | white/blue feed: post card (avatar, name, time, text), reaction bar (like/love counts), "People you may know" cards with Add friend buttons, notification badges |
-| Instagram | story frame with progress bars at top, profile ring, heart / comment / share column, grid of posts |
-| YouTube | player with red progress bar, title, views · date, subscribe button, recommended list |
-| Apple | white space, SF-like thin type, product on a pedestal, keynote-style one-liner |
-| LinkedIn | feed post with profile, reactions, "Promoted", job/notification cards |
-| No brand hook | the product's own UI and colours |
-
-Reference: `examples/netflix-full/cover/` (Netflix title-page thumbnail).
+| Netflix | tall condensed caps, black → deep red glow, red `#E50914` accent strip labels, cinematic grain |
+| Spotify | rounded bold sans, black + green `#1ED760`, Wrapped-style bold colour blocks and giant numbers |
+| Facebook / Meta | clean sans, white + premium deep blue `#0A1A3F`/`#1877F2`, soft rounded shapes |
+| Instagram | warm gradient (pink → orange) on one word, white space |
+| YouTube | black + red `#FF0033`, heavy sans |
+| Apple | white space, thin elegant type, one product shot |
+| LinkedIn | white + LinkedIn blue, professional sans |
+| No brand hook | the product's own fonts and colours |
 
 ## Variety: never the same design twice
 
