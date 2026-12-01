@@ -32,6 +32,25 @@
 
 Reference: `examples/netflix-full/cover/` (white ticker card version).
 
+## Speak the hook brand's design language (most important)
+
+The thumbnail and the hook scenes must **look like the brand we talk about**: use the whole
+screen and rebuild that brand's own UI patterns with our story in them (our own drawing, no
+copied artwork). A generic title + card is not enough.
+
+| Hook brand | Design language to rebuild |
+|---|---|
+| Netflix | full-screen title page: key art fading to black, "N · SERIES"-style kicker, big condensed title, red TOP 10 badge, green match/number line, rating boxes (2023 · HD), white ▶ Play + grey ⓘ More Info buttons, "Continue watching" tiles with red progress bars |
+| Spotify | black + green: now-playing screen (big square art, title/artist, scrubber, green ▶ button), Wrapped story cards (bold colour blocks, giant numbers), playlist rows |
+| Facebook / Meta | white/blue feed: post card (avatar, name, time, text), reaction bar (like/love counts), "People you may know" cards with Add friend buttons, notification badges |
+| Instagram | story frame with progress bars at top, profile ring, heart / comment / share column, grid of posts |
+| YouTube | player with red progress bar, title, views · date, subscribe button, recommended list |
+| Apple | white space, SF-like thin type, product on a pedestal, keynote-style one-liner |
+| LinkedIn | feed post with profile, reactions, "Promoted", job/notification cards |
+| No brand hook | the product's own UI and colours |
+
+Reference: `examples/netflix-full/cover/` (Netflix title-page thumbnail).
+
 ## Variety: never the same design twice
 
 Thumbnails, scene looks and stat cards must change from short to short. Before designing,

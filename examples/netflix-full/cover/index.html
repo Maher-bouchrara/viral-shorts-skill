@@ -5,42 +5,74 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Thumbnail v2: black cinematic, condensed premium type, one red accent, glass stat card. */
+      /* Thumbnail in the hook brand's own design language: a full-screen streaming title page
+         (TOP 10 badge, % match line, Play / More Info buttons, "continue watching" row). */
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
-      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
-      #floor { position: absolute; inset: 0; background: radial-gradient(760px 420px at 50% 44%, rgba(229, 9, 20, 0.22), transparent 70%), radial-gradient(900px 700px at 50% 30%, rgba(255, 255, 255, 0.06), transparent 70%); }
-      #bgn { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 1500px; line-height: 1; color: #b20710; filter: blur(24px); opacity: 0.55; }
-      #shade { position: absolute; inset: 0; background: radial-gradient(700px 900px at 50% 42%, rgba(5, 5, 6, 0.35), transparent 75%); }
-      #grain { position: absolute; inset: 0; opacity: 0.035; background-image: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px); }
-      .t { position: absolute; left: 60px; right: 120px; text-align: center; font-family: "League Gothic", sans-serif; text-transform: uppercase; line-height: 0.86; white-space: nowrap; }
-      #t1 { top: 250px; font-size: 330px; letter-spacing: 0.04em; color: #ffffff; text-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); }
-      #t2 { top: 545px; font-size: 170px; letter-spacing: 0.18em; color: transparent; -webkit-text-stroke: 4px rgba(255, 255, 255, 0.85); }
-      #t3 { top: 700px; font-size: 300px; letter-spacing: 0.02em; color: #e50914; text-shadow: 0 0 60px rgba(229, 9, 20, 0.45), 0 18px 40px rgba(0, 0, 0, 0.9); }
-      /* solid "stock ticker" card: no transparency, so nothing blurry shows through */
-      #card { position: absolute; left: 190px; right: 250px; top: 990px; padding: 24px 32px 24px 24px; border-radius: 26px; background: #ffffff; box-shadow: 0 2px 0 #e5e5e5 inset, 0 34px 70px rgba(0, 0, 0, 0.75); display: flex; align-items: center; gap: 24px; transform: rotate(-2deg); }
-      #arrow { flex: 0 0 auto; width: 96px; height: 96px; border-radius: 22px; background: #16a34a; display: flex; align-items: center; justify-content: center; }
-      #arrow i { width: 56px; height: 56px; background: #ffffff; -webkit-mask: url(arrow-up-right-bold.svg) center / contain no-repeat; mask: url(arrow-up-right-bold.svg) center / contain no-repeat; }
-      #num { font-family: Inter, sans-serif; font-weight: 900; font-size: 80px; letter-spacing: -0.04em; color: #0a0a0a; line-height: 0.95; }
-      #lab { font-family: Inter, sans-serif; font-weight: 700; font-size: 28px; color: #6b6b6b; margin-top: 6px; letter-spacing: -0.01em; white-space: nowrap; }
-      #lab b { color: #16a34a; font-weight: 800; }
-      #maker { position: absolute; left: 420px; top: 175px; width: 240px; height: 46px; object-fit: contain; opacity: 0.92; }
-      #sub { position: absolute; left: 60px; right: 120px; top: 1210px; text-align: center; font-family: Inter, sans-serif; font-weight: 700; font-size: 46px; color: rgba(255, 255, 255, 0.78); }
-      #sub b { color: #fff; font-weight: 900; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Inter, sans-serif; color: #fff; }
+      .ico { display: inline-block; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+
+      #art { position: absolute; inset: 0; background: radial-gradient(900px 900px at 50% 30%, rgba(229, 9, 20, 0.38), transparent 70%), #0b0b0b; }
+      #bgn { position: absolute; left: 0; right: 0; top: -60px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 1500px; line-height: 1; color: #b20710; filter: blur(22px); opacity: 0.6; }
+      #fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0.85) 62%, #000 74%); }
+
+      #maker { position: absolute; left: 420px; top: 120px; width: 240px; height: 46px; object-fit: contain; }
+
+      #kicker { position: absolute; left: 70px; top: 560px; display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 34px; letter-spacing: 0.32em; color: #e5e5e5; }
+      #kicker b { color: #e50914; font-family: "League Gothic", sans-serif; font-weight: 400; font-size: 64px; letter-spacing: 0; }
+      #title { position: absolute; left: 66px; right: 60px; top: 630px; font-family: "League Gothic", sans-serif; text-transform: uppercase; line-height: 0.86; letter-spacing: 0.01em; }
+      #title .a { display: block; font-size: 230px; color: #fff; }
+      #title .b { display: block; font-size: 270px; color: #e50914; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+
+      #top10 { position: absolute; left: 70px; top: 1180px; display: flex; align-items: center; gap: 20px; }
+      #badge { width: 74px; height: 86px; background: #e50914; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; line-height: 0.9; }
+      #badge small { font-size: 18px; letter-spacing: 0.04em; }
+      #badge span { font-size: 40px; letter-spacing: -0.04em; }
+      #top10 p { font-weight: 800; font-size: 40px; }
+
+      #meta { position: absolute; left: 70px; top: 1300px; display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 34px; color: #bcbcbc; }
+      #meta .match { color: #46d369; font-weight: 900; }
+      #meta .box { padding: 2px 12px; border: 2px solid #8c8c8c; border-radius: 4px; font-size: 28px; }
+
+      #btns { position: absolute; left: 70px; right: 70px; top: 1380px; display: flex; gap: 22px; }
+      .btn { flex: 1; height: 104px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 800; font-size: 38px; }
+      .btn .ico { width: 46px; height: 46px; }
+      #play { background: #fff; color: #000; }
+      #more { background: rgba(109, 109, 110, 0.75); color: #fff; }
+
+      #desc { position: absolute; left: 70px; right: 70px; top: 1520px; font-weight: 600; font-size: 34px; line-height: 1.3; color: #e5e5e5; }
+      #desc b { color: #fff; font-weight: 900; }
+
+      #rowtitle { position: absolute; left: 70px; top: 1640px; font-weight: 800; font-size: 32px; }
+      #row { position: absolute; left: 70px; right: 0; top: 1690px; display: flex; gap: 18px; }
+      .tile { flex: 0 0 auto; width: 300px; height: 170px; border-radius: 8px; background: linear-gradient(135deg, #2a2a2a, #141414); position: relative; overflow: hidden; }
+      .tile .ico { position: absolute; left: 22px; top: 22px; width: 54px; height: 54px; color: #e50914; }
+      .tile p { position: absolute; left: 22px; bottom: 30px; font-weight: 800; font-size: 28px; }
+      .tile i { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #4d4d4d; }
+      .tile i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--p); background: #e50914; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
-      <div id="floor" class="clip" data-start="0" data-duration="1" data-layout-ignore></div>
+      <div id="art" class="clip" data-start="0" data-duration="1" data-layout-ignore></div>
       <div id="bgn" class="clip" data-start="0" data-duration="1" data-layout-ignore>N</div>
-      <div id="shade" class="clip" data-start="0" data-duration="1" data-layout-ignore></div>
-      <div id="grain" class="clip" data-start="0" data-duration="1" data-layout-ignore></div>
-      <div id="t1" class="t clip" data-start="0" data-duration="1">Netflix</div>
-      <div id="t2" class="t clip" data-start="0" data-duration="1">stopped</div>
-      <div id="t3" class="t clip" data-start="0" data-duration="1">1 thing</div>
-      <div id="card" class="clip" data-start="0" data-duration="1"><div id="arrow"><i></i></div><div><div id="num">+29.5M</div><div id="lab">new paying subscribers · <b>2023</b></div></div></div>
+      <div id="fade" class="clip" data-start="0" data-duration="1" data-layout-ignore></div>
       <img id="maker" class="clip" data-start="0" data-duration="1" src="vamisec-mark.png" alt="VamiSec" />
-      <div id="sub" class="clip" data-start="0" data-duration="1">…and your team does it <b>every day</b></div>
+
+      <div id="kicker" class="clip" data-start="0" data-duration="1"><b>N</b>A TRUE STORY</div>
+      <div id="title" class="clip" data-start="0" data-duration="1"><span class="a">Stopped</span><span class="b">1 thing</span></div>
+
+      <div id="top10" class="clip" data-start="0" data-duration="1"><div id="badge"><small>TOP</small><span>10</span></div><p>#1 in Business Moves Today</p></div>
+      <div id="meta" class="clip" data-start="0" data-duration="1"><span class="match">+29.5M</span><span>new subscribers</span><span class="box">2023</span><span class="box">HD</span></div>
+      <div id="btns" class="clip" data-start="0" data-duration="1"><div class="btn" id="play"><span class="ico" style="--m: url(play-fill.svg)"></span>Play</div><div class="btn" id="more"><span class="ico" style="--m: url(info-bold.svg)"></span>More Info</div></div>
+      <div id="desc" class="clip" data-start="0" data-duration="1">Netflix stopped password sharing. <b>Your team shares secrets with AI every day.</b></div>
+
+      <div id="rowtitle" class="clip" data-start="0" data-duration="1">Your team kept pasting…</div>
+      <div id="row" class="clip" data-start="0" data-duration="1">
+        <div class="tile"><span class="ico" style="--m: url(envelope-simple-fill.svg)"></span><p>Client emails</p><i style="--p: 82%"></i></div>
+        <div class="tile"><span class="ico" style="--m: url(key-fill.svg)"></span><p>API keys</p><i style="--p: 64%"></i></div>
+        <div class="tile"><span class="ico" style="--m: url(file-text-fill.svg)"></span><p>Contracts</p><i style="--p: 47%"></i></div>
+      </div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
