@@ -56,7 +56,12 @@ anything else:
    - **Storytelling**: a short story with a character (fictional), a problem and a turn.
    - **Use case**: a real situation where the product helps, shown step by step.
 
+5. **A thumbnail or style you like? (optional)** An image, screenshot or link to take
+   inspiration from (never copied; see `references/themes.md`).
+
 Save the answers in `shorts/<slug>/brief.json` and follow them in every later step.
+**Never repeat the look of the last 2 shorts**: different cover layout, scene theme and stat
+card style each time (`references/themes.md` → Variety).
 
 ### 1. Add a product (once per product) → `references/product-profile.md`
 
@@ -131,7 +136,7 @@ ready/<slug>/
 └── caption.txt      TITLE / DESCRIPTION / HASHTAGS / CREDITS / LINKEDIN sections
 ```
 
-Working files stay in `shorts/<slug>/`. Send the user the video and the ready folder path. Log it: `scripts/history.mjs add` (status `rendered`).
+Working files stay in `shorts/<slug>/`. Send the user the video and the ready folder path. Log it: `scripts/history.mjs add` (status `rendered`, plus `coverStyle` and `cardStyle` so the next short picks different ones).
 
 ### 8. Post → `references/posting.md`
 

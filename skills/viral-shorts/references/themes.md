@@ -8,9 +8,12 @@
    the single key phrase only ("1 THING"). Never a red card on a red background.
 3. **Every line looks different.** Line 1 solid white, line 2 outline or lighter weight,
    line 3 the accent. Two adjacent lines never share colour and style.
-4. **Stats are UI cards, not coloured boxes.** Dark glass card (white 8% fill, 18% border),
-   a small coloured icon tile (green ↑ for growth, red ↓ for loss), big white number, grey label
-   with the source year. The card must contrast with the background.
+4. **Stats are crisp, solid UI cards.** Never see-through glass over a busy or blurred
+   background (it reads as blurry). Default: a solid white "ticker" card, slightly tilted
+   (−2°), a coloured icon tile (green ↗ growth, red ↘ loss), big black `Inter 900` number, one
+   grey label line with the year in the tile colour, strong drop shadow. Other card styles to
+   rotate (see the variety rules below): solid dark card with a coloured left bar; bare giant
+   number with an underline stroke; receipt / sticker card; phone notification card.
 5. **2–5 huge words + one small subline** with the curiosity gap ("…and your team does it
    every day").
 6. **Keep it inside 160–1330 px from the top** (the platform UI covers the rest). Background
@@ -27,7 +30,32 @@
    small and centred at the top of the safe zone (~175 px from the top, ~46 px high) on every
    thumbnail, and as "by <logo>" under the product name in every outro.
 
-Reference: `examples/netflix-full/cover/` (v2).
+Reference: `examples/netflix-full/cover/` (white ticker card version).
+
+## Variety: never the same design twice
+
+Thumbnails, scene looks and stat cards must change from short to short. Before designing,
+read the last 2 history entries' `coverStyle`, `theme` and `cardStyle` and pick different ones.
+Log the choices in the history entry.
+
+| `coverStyle` | Layout |
+|---|---|
+| `stacked-title` | 3 stacked headline lines (solid / outline / accent) + stat card + subline (Netflix) |
+| `logo-hint` | huge recognisable brand-shape hint behind, kicker line + 2-line title + icon card (Spotify) |
+| `split` | screen split in two: before / after, or "them" vs "you", with a diagonal cut |
+| `big-number` | one giant number fills the frame, a 3-word line above, source under |
+| `presenter` | the presenter's circle large, 2–3 words beside or above, small accent sticker |
+| `product-shot` | the product's real screen tilted in 3D with a glow, 2-word headline over it |
+| `question` | one big question with a highlighted word and a blurred scene behind |
+| `inspired` | built from the user's reference image (below) |
+
+## User's reference image (optional)
+
+At kickoff, ask whether the user has a thumbnail or a style they like (an image file, a
+screenshot or a link). If they give one, study it (layout, type size and weight, colours,
+contrast, where the face or object sits, how much text) and build an **original** cover in
+that spirit with the short's own words, product and colours. Never copy its artwork, logos,
+photos or text. Log `coverStyle: "inspired"`.
 
 ## Hook-brand palettes (cover and video)
 
